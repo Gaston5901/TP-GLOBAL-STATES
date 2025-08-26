@@ -1,29 +1,14 @@
+import { useUser } from '../contexts/UserContext'
+import { useCart } from '../contexts/CartContext'
+import { useProducts } from '../contexts/ProductsContext'
 import ShoppingSection from './ShoppingSection'
 import PropDrillingAnalysis from './PropDrillingAnalysis'
 
-// 🟠 NIVEL 2: Dashboard - Solo pasa las props sin usarlas realmente (PROBLEMA!)
-// 
-// 🔴 TODO: Después de refactorizar con useContext, este componente:
-// - NO debería recibir ninguna prop
-// - Puede usar hooks como useCart(), useUser() para mostrar stats
-// - Se enfoca solo en layout y estructura
-// 
-// 💡 HINT: function Dashboard() { // Sin props!
-//   const { cartItems } = useCart()
-//   const { getTotalPrice } = useCart()
-//   // ... resto igual
-// }
+function Dashboard() {
+  const { user } = useUser();
+  const { cartItems, addToCart, removeFromCart, updateQuantity, getTotalPrice, clearCart } = useCart();
+  const { products } = useProducts();
 
-function Dashboard({ 
-  user, 
-  cartItems, 
-  products, 
-  addToCart, 
-  removeFromCart, 
-  updateQuantity, 
-  getTotalPrice, 
-  clearCart 
-}) {
   return (
     <div className="dashboard">
       <div className="user-info">
@@ -44,29 +29,11 @@ function Dashboard({
       </p>
       
       {/* Análisis visual del prop drilling */}
-      <PropDrillingAnalysis 
-        user={user}
-        cartItems={cartItems}
-        products={products}
-        addToCart={addToCart}
-        removeFromCart={removeFromCart}
-        updateQuantity={updateQuantity}
-        getTotalPrice={getTotalPrice}
-        clearCart={clearCart}
-      />
+      <PropDrillingAnalysis />
       
       {/* 🔴 PROBLEMA: Pasamos TODAS las props al siguiente nivel sin usarlas aquí */}
       {/* 🔴 TODO: Después de refactorizar, ShoppingSection no debería recibir props */}
-      <ShoppingSection 
-        user={user}
-        cartItems={cartItems}
-        products={products}
-        addToCart={addToCart}
-        removeFromCart={removeFromCart}
-        updateQuantity={updateQuantity}
-        getTotalPrice={getTotalPrice}
-        clearCart={clearCart}
-      />
+      <ShoppingSection />
     </div>
   )
 }

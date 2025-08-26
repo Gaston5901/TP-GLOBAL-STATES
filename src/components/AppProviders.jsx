@@ -24,12 +24,21 @@
 //   )
 // }
 
-function AppProviders({ children }) {
-  // 🔴 TODO: Importar y usar todos tus Context Providers aquí
-  // 🔴 TODO: Este componente debería envolver children con todos los providers
-  
-  // Por ahora retorna children sin providers (hasta que crees los contexts)
-  return children
-}
+import { CartProvider } from "../contexts/CartContext";
+import { UserProvider } from "../contexts/UserContext";
+import { ProductsProvider } from "../contexts/ProductsContext";
+import { NotificationProvider } from "../contexts/NotificationContext";
 
-export default AppProviders
+export default function AppProviders({ children }) {
+  return (
+    <NotificationProvider>
+      <UserProvider>
+        <ProductsProvider>
+          <CartProvider>
+            {children}
+          </CartProvider>
+        </ProductsProvider>
+      </UserProvider>
+    </NotificationProvider>
+  );
+}

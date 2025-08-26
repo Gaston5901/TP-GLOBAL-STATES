@@ -1,3 +1,6 @@
+import { useCart } from '../contexts/CartContext'
+import { useUser } from '../contexts/UserContext' // <-- AGREGA ESTA LÍNEA
+
 // 🟢 NIVEL 4B: Cart - El otro componente hermano que usa las props restantes
 //
 // 🔴 TODO: Refactorizar este componente para usar useContext:
@@ -12,7 +15,10 @@
 // ✅ BENEFICIO: Se puede testear de forma aislada
 // ✅ BENEFICIO: Se puede mover a cualquier lugar sin problemas
 
-function Cart({ cartItems, removeFromCart, updateQuantity, getTotalPrice, clearCart, user }) {
+function Cart() {
+  const { cartItems, removeFromCart, updateQuantity, getTotalPrice, clearCart } = useCart()
+  const { user } = useUser()
+
   return (
     <div className="cart">
       <h4>🛒 Carrito de Compras</h4>

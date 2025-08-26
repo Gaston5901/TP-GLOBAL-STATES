@@ -1,18 +1,10 @@
-// 🔵 NIVEL 4A: ProductList - FINALMENTE usa algunas de las props
-//
-// 🔴 TODO: Refactorizar este componente para usar useContext:
-// 
-// 💡 HINT: function ProductList() { // Sin props!
-//   const { products } = useProducts()
-//   const { cartItems, addToCart } = useCart()
-//   // ... resto igual
-// }
-//
-// ✅ RESULTADO: El componente se vuelve independiente de la jerarquía
-// ✅ BENEFICIO: Se puede testear de forma aislada
-// ✅ BENEFICIO: Se puede mover a cualquier lugar sin problemas
+import { useProducts } from '../contexts/ProductsContext'
+import { useCart } from '../contexts/CartContext'
 
-function ProductList({ products, addToCart, cartItems }) {
+function ProductList() {
+  const { products } = useProducts();
+  const { cartItems, addToCart } = useCart();
+
   return (
     <div className="product-list">
       <h4>📦 Lista de Productos</h4>
